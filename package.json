@@ -1,0 +1,52 @@
+{
+  "name": "zotero-journal-partition-assistant",
+  "type": "module",
+  "version": "2.0.0",
+  "description": "读取本地期刊指标表或 EasyScholar API 并在 Zotero 中显示期刊指标。",
+  "config": {
+    "addonName": "期刊分区助手",
+    "addonID": "journalpartition@local.plugin",
+    "addonRef": "journalpartition",
+    "addonInstance": "JournalPartitionAssistant",
+    "prefsPrefix": "extensions.zotero.journalpartition"
+  },
+  "author": "Personal plugin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/C71i/journal-partition-assistant.git"
+  },
+  "homepage": "https://github.com/C71i/journal-partition-assistant#readme",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "build": "zotero-plugin build && tsc --noEmit",
+    "test": "zotero-plugin test",
+    "lint:check": "prettier --check . && eslint ."
+  },
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "xlsx": "^0.18.5",
+    "zotero-plugin-toolkit": "^5.1.0-beta.13"
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.10.0",
+    "@zotero-plugin/eslint-config": "^0.6.7",
+    "chai": "^6.2.1",
+    "eslint": "^9.39.2",
+    "mocha": "^11.7.5",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "zotero-plugin-scaffold": "^0.8.2",
+    "zotero-types": "^4.1.0-beta.4"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "tabWidth": 2,
+    "endOfLine": "lf"
+  },
+  "allowScripts": {
+    "@swc/core@1.16.18": true,
+    "esbuild@0.28.2": true
+  }
+}

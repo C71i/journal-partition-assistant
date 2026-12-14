@@ -1,0 +1,271 @@
+<linkset><html:link rel="localization" href="journalpartition-preferences.ftl" /></linkset>
+<groupbox>
+  <label><html:h2 data-l10n-id="journalpartition-prefs-title"></html:h2></label>
+  <html:p>期刊分区助手　版本：v__buildVersion__　（标准版本号：2.0.0）</html:p>
+  <html:h3>错误日志</html:h3>
+  <html:p
+    >可选。选择文件夹后，插件遇到异常时会在其中追加 JSONL
+    日志，记录时间、出错模块/操作、错误信息和堆栈，不记录文献标题或 API 密钥。单个日志文件最多约 512
+    KB，超出后仅保留最近记录；日志只保存在本机，不会自动上传。</html:p
+  >
+  <hbox align="center">
+    <html:label>日志文件夹：</html:label>
+    <html:input
+      id="jp-error-log-directory"
+      type="text"
+      readonly="readonly"
+      style="flex: 1; min-width: 360px"
+    />
+    <button
+      label="选择文件夹"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.chooseErrorLogDirectory(document)"
+    />
+    <button
+      label="测试写入"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.testErrorLogDirectory()"
+    />
+    <button
+      label="关闭日志"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.disableErrorLog(document)"
+    />
+  </hbox>
+  <html:h3>分区数据来源</html:h3>
+  <html:p
+    >选择列表、匹配统计和导出结果使用的数据。混合模式下优先显示 EasyScholar 已缓存指标；该刊没有 API
+    指标时，按 ISSN/eISSN 或已配置的刊名别名回退匹配本地 Excel/CSV。</html:p
+  >
+  <html:label for="jp-display-data-source">呈现来源：</html:label>
+  <html:select
+    id="jp-display-data-source"
+    onchange="Zotero.JournalPartitionAssistant.data.actions.setDisplayDataSource(this.value)"
+  >
+    <html:option value="excel">Excel / CSV 导入数据</html:option>
+    <html:option value="easyscholar">EasyScholar API 查询数据</html:option>
+    <html:option value="hybrid">混合：EasyScholar 优先，Excel 补充</html:option>
+  </html:select>
+  <html:h3>本地数据文件</html:h3>
+  <html:p>可以选择本地 Excel 或 CSV 作为正式数据源。远程读取的数据会先标记为“待核验”。</html:p>
+  <hbox align="center"
+    ><html:label>本地数据文件：</html:label>
+    <html:input
+      type="text"
+      preference="extensions.zotero.journalpartition.dataFilePath"
+      style="flex: 1; min-width: 360px"
+      readonly="readonly"
+    />
+  </hbox>
+  <checkbox
+    preference="extensions.zotero.journalpartition.rememberDataFile"
+    label="记住本地数据文件位置"
+  />
+  <checkbox preference="extensions.zotero.journalpartition.showUnmatched" label="显示未匹配提示" />
+  <checkbox preference="extensions.zotero.journalpartition.showConflict" label="显示数据冲突提示" />
+  <hbox align="center" style="margin-top: 10px">
+    <button
+      label="选择本地 Excel/CSV"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.chooseFile()"
+    />
+    <button
+      label="重新加载本地数据"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.reloadLocal()"
+    />
+    <button
+      label="导出核心数据 Excel"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.exportCurrent()"
+    />
+    <button
+      label="导出完整核验版 Excel"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.exportFullAudit()"
+    />
+  </hbox>
+  <html:h3>指标显示设置</html:h3>
+  <html:p
+    >取消勾选即可隐藏指标；顺序数字越小越靠前。修改后点击“保存显示设置”。颜色使用十六进制格式。</html:p
+  >
+  <html:table border="1" style="border-collapse: collapse">
+    <html:tr
+      ><html:th>显示</html:th><html:th>指标</html:th><html:th>标签文字</html:th
+      ><html:th>顺序</html:th><html:th>背景色</html:th><html:th>文字色</html:th></html:tr
+    >
+    <html:tr
+      ><html:td><checkbox id="jp-enabled-JCR分区" checked="true" /></html:td
+      ><html:td>JCR分区</html:td><html:td><html:input id="jp-label-JCR分区" value="JCR" /></html:td
+      ><html:td><html:input id="jp-order-JCR分区" type="number" value="1" /></html:td
+      ><html:td><html:input id="jp-bg-JCR分区" value="#70B77E" /></html:td
+      ><html:td><html:input id="jp-fg-JCR分区" value="#FFFFFF" /></html:td
+    ></html:tr>
+    <html:tr
+      ><html:td><checkbox id="jp-enabled-中科院分区" checked="true" /></html:td
+      ><html:td>中科院分区</html:td
+      ><html:td><html:input id="jp-label-中科院分区" value="中科院" /></html:td
+      ><html:td><html:input id="jp-order-中科院分区" type="number" value="2" /></html:td
+      ><html:td><html:input id="jp-bg-中科院分区" value="#F59E0B" /></html:td
+      ><html:td><html:input id="jp-fg-中科院分区" value="#FFFFFF" /></html:td
+    ></html:tr>
+    <html:tr
+      ><html:td><checkbox id="jp-enabled-影响因子" checked="true" /></html:td
+      ><html:td>影响因子</html:td><html:td><html:input id="jp-label-影响因子" value="IF" /></html:td
+      ><html:td><html:input id="jp-order-影响因子" type="number" value="3" /></html:td
+      ><html:td><html:input id="jp-bg-影响因子" value="#DDEEDB" /></html:td
+      ><html:td><html:input id="jp-fg-影响因子" value="#397A3B" /></html:td
+    ></html:tr>
+    <html:tr
+      ><html:td><checkbox id="jp-enabled-CSCD" checked="true" /></html:td><html:td>CSCD</html:td
+      ><html:td><html:input id="jp-label-CSCD" value="CSCD" /></html:td
+      ><html:td><html:input id="jp-order-CSCD" type="number" value="4" /></html:td
+      ><html:td><html:input id="jp-bg-CSCD" value="#C58BCB" /></html:td
+      ><html:td><html:input id="jp-fg-CSCD" value="#FFFFFF" /></html:td
+    ></html:tr>
+    <html:tr
+      ><html:td><checkbox id="jp-enabled-中文核心/北大核心" checked="true" /></html:td
+      ><html:td>中文核心/北大核心</html:td
+      ><html:td><html:input id="jp-label-中文核心/北大核心" value="北大核心" /></html:td
+      ><html:td><html:input id="jp-order-中文核心/北大核心" type="number" value="5" /></html:td
+      ><html:td><html:input id="jp-bg-中文核心/北大核心" value="#FFD9A0" /></html:td
+      ><html:td><html:input id="jp-fg-中文核心/北大核心" value="#7A4B00" /></html:td
+    ></html:tr>
+  </html:table>
+  <html:h4>自定义配色方案</html:h4>
+  <html:p
+    >可添加任意数量的配色规则；按指标全名、标签名称或缩写匹配，优先使用自定义配色。颜色必须为
+    #RRGGBB 格式。</html:p
+  >
+  <html:table border="1" style="border-collapse: collapse">
+    <html:tr
+      ><html:th>匹配名称（指标名、标签名或缩写）</html:th><html:th>背景色</html:th
+      ><html:th>文字色</html:th><html:th>操作</html:th></html:tr
+    >
+    <html:tbody id="jp-color-rules"></html:tbody>
+  </html:table>
+  <hbox align="center" style="margin-top: 8px">
+    <button
+      label="＋ 添加配色方案"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.addMetricColorRule(document)"
+    />
+  </hbox>
+  <html:h4>自定义指标缩写</html:h4>
+  <html:p
+    >可以填写 Excel
+    的完整指标名称，也可以填写列表中当前显示的完整标签文字。仅填写指标名时会保留并附加结果（如“5年影响因子”→“5IF
+    2.2”）；填写当前完整标签时会整体替换（如“中科院升级版
+    心理学2区”→“中升2区”）。匹配会忽略空格、全半角差异和末尾标点；悬停仍可查看完整信息。缩写方案数量不限，可用下方按钮增删。</html:p
+  >
+  <html:table border="1" style="border-collapse: collapse">
+    <html:tr><html:th>完整指标名称或当前完整标签</html:th><html:th>显示缩写</html:th></html:tr>
+    <html:tbody id="jp-alias-rules"></html:tbody>
+  </html:table>
+  <hbox align="center" style="margin-top: 8px">
+    <button
+      label="＋ 添加缩写方案"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.addDisplayAliasRow(document)"
+    />
+  </hbox>
+  <html:h4>中英文刊名别名</html:h4>
+  <html:p
+    >用于同一期刊在文献与数据源中名称不同的情况。填写一组等价刊名（例如“心理科学”与“Journal of
+    Psychological
+    Science”）；匹配仅使用这些明确配置的别名，不做模糊猜测。别名适用于本地表匹配、EasyScholar
+    已有缓存和 ISSN 补全；数据源中仍需有该刊记录。</html:p
+  >
+  <html:table border="1" style="border-collapse: collapse">
+    <html:tr
+      ><html:th>刊名（名称一）</html:th><html:th>同一期刊的别名</html:th
+      ><html:th>操作</html:th></html:tr
+    >
+    <html:tbody id="jp-journal-name-aliases"></html:tbody>
+  </html:table>
+  <hbox align="center" style="margin-top: 8px">
+    <button
+      label="＋ 添加刊名别名"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.addJournalNameAlias(document)"
+    />
+  </hbox>
+  <hbox align="center" style="margin-top: 10px">
+    <button
+      label="保存显示设置"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.saveDisplaySettings(document)"
+    />
+    <button
+      label="查看匹配统计"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.showStats()"
+    />
+    <button
+      label="导出未匹配文献清单"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.exportUnmatched()"
+    />
+  </hbox>
+  <html:h3>EasyScholar API（可选）</html:h3>
+  <html:p
+    >填写 EasyScholar 开放接口 Secret Key 后，在文献列表中右键选择 EasyScholar
+    查询。仅查询选中文献的期刊名称；结果按期刊名缓存在 Zotero 数据目录 30 天，查询请求最多每秒约 1.5
+    次。EasyScholar 查询结果会缓存 30 天；列表显示来源由上方“分区数据来源”选项决定。API Key
+    保存在本机 Zotero 设置中，并随查询请求发送至 easyscholar.cc。</html:p
+  >
+  <hbox align="center"
+    ><html:label>EasyScholar Secret Key：</html:label
+    ><html:input
+      type="password"
+      preference="extensions.zotero.journalpartition.easyScholarApiKey"
+      style="flex: 1; min-width: 300px"
+  /></hbox>
+  <hbox align="center" style="margin-top: 8px">
+    <button
+      label="查询选中文献期刊指标"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.queryEasyScholarSelected()"
+    />
+    <button
+      label="强制更新选中文献指标"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.refreshEasyScholarSelected()"
+    />
+  </hbox>
+  <html:h3>AI 辅助整理（可选）</html:h3>
+  <html:p
+    >本版先使用网站接口读取结构化数据。DeepSeek API 设置会保存，但不会自动修改正式数据。</html:p
+  >
+  <html:h3>网络数据源</html:h3>
+  <html:p
+    >默认读取爱科学的心理学期刊分页接口。此版使用 fetch 与 XMLHttpRequest
+    两条独立网络通道；成功读取后会保存本地缓存，以便网站临时不可用时继续使用。</html:p
+  >
+  <hbox align="center"
+    ><html:label>数据源 API：</html:label
+    ><html:input
+      type="text"
+      preference="extensions.zotero.journalpartition.remoteSourceURL"
+      style="flex: 1; min-width: 420px"
+      readonly="readonly"
+  /></hbox>
+  <hbox align="center"
+    ><html:label>专业筛选：</html:label
+    ><html:input type="text" preference="extensions.zotero.journalpartition.remoteSubject"
+  /></hbox>
+  <hbox align="center"
+    ><html:label>DeepSeek API Key：</html:label
+    ><html:input
+      type="password"
+      preference="extensions.zotero.journalpartition.deepseekApiKey"
+      style="flex: 1; min-width: 300px"
+  /></hbox>
+  <hbox align="center"
+    ><html:label>模型：</html:label
+    ><html:input type="text" preference="extensions.zotero.journalpartition.deepseekModel"
+  /></hbox>
+  <hbox align="center" style="margin-top: 10px">
+    <button
+      label="测试爱科学连接"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.testRemoteConnection()"
+    />
+    <button
+      label="读取爱科学并导出 Excel 草稿"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.fetchRemoteAndExport()"
+    />
+    <button
+      label="只读取爱科学数据"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.fetchRemote()"
+    />
+    <button
+      label="载入上次爱科学缓存"
+      oncommand="Zotero.JournalPartitionAssistant.data.actions.loadRemoteCache()"
+    />
+  </hbox>
+</groupbox>
