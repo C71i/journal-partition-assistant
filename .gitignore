@@ -1,0 +1,10 @@
+node_modules/
+.scaffold/
+.swc-cache/
+*.tsbuildinfo
+*.xpi
+*.log
+.env
+.env.*
+!.env.example
+journalpartition-easyscholar-cache.json
