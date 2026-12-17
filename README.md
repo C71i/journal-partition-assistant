@@ -3,8 +3,6 @@
 为 Zotero 10 提供期刊指标查询与分区展示。插件可读取本地 Excel/CSV 数据，也可在用户主动操作时查询 EasyScholar API，并将结果显示为 Zotero 条目列表中的彩色标签。
 
 > 当前版本：`2.0.0` · 最低 Zotero 版本：`10.0.6` · 许可证：AGPL-3.0-or-later
->
-> EasyScholar API Key 不应写入源码或提交到仓库。
 
 [下载最新版本](https://github.com/C71i/journal-partition-assistant/releases/latest) · [报告问题](https://github.com/C71i/journal-partition-assistant/issues) · [v2.0.0 发布说明](RELEASE_NOTES_v2.0.0.md)
 
@@ -44,7 +42,6 @@ npm ci
 npm run build
 ```
 
-构建生成的安装包位于 `.scaffold/build/期刊分区助手.xpi`。发布时将其复制并命名为 `journal-partition-assistant-<版本>.xpi`，作为 GitHub Release 附件上传；不要把构建目录或安装包加入源码提交。
 
 ## 发布新版本
 
@@ -53,11 +50,10 @@ npm run build
 3. 在 GitHub 创建与版本一致的标签，例如 `v2.0.0`，发布 Release。
 4. 上传版本化命名的 `.xpi` 文件。若启用自动更新，还要上传构建生成的 `update.json`，并确认其中版本、下载地址和 SHA-512 与附件一致。
 
-自动更新地址配置为本仓库 GitHub Releases 的最新版本地址。发布时上传构建生成的 `update.json` 和版本化 XPI；如果只上传 XPI，用户仍可从 Releases 手动下载并安装，但自动更新不会工作。
 
 ## 隐私与安全
 
-- API Key 由用户在 Zotero 设置中输入，不应写入代码、截图、Issue、日志样例或提交记录。
+- API Key 由用户在 Zotero 设置中输入，不写入代码、截图、Issue、日志样例或提交记录。
 - 插件可能在用户选择的目录生成错误日志。提交日志前请检查并删除个人路径、期刊信息或其他敏感内容。
 - 不要将个人文库导出文件、包含私有数据的期刊表、缓存或本地日志上传到公开仓库。
 - 插件请求 EasyScholar API 时会向服务端发送查询所需的期刊名称及 API 凭据；请根据自己的隐私要求决定是否启用。
